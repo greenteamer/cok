@@ -6,6 +6,8 @@ node_modules/
 *.res.mjs
 *.res.cjs
 **/lib/bs/
+**/lib/ocaml/
+**/rescript.lock
 
 # Build output
 dist/
