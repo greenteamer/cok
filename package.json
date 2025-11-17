@@ -1,0 +1,17 @@
+{
+  "name": "coreofkeen-monorepo",
+  "version": "1.0.0",
+  "description": "CoreOfKeen monorepo with ReScript v12",
+  "private": true,
+  "scripts": {
+    "build": "pnpm -r res:build",
+    "dev": "pnpm -r res:dev",
+    "clean": "pnpm -r res:clean",
+    "res:build": "pnpm -r res:build",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": ["rescript", "monorepo"],
+  "author": "",
+  "license": "ISC",
+  "packageManager": "pnpm@10.22.0"
+}

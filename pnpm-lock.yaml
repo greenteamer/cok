@@ -1,0 +1,97 @@
+lockfileVersion: '9.0'
+
+settings:
+  autoInstallPeers: true
+  excludeLinksFromLockfile: false
+
+importers:
+
+  .: {}
+
+  packages/core:
+    dependencies:
+      '@rescript/core':
+        specifier: ^1.6.1
+        version: 1.6.1(rescript@12.0.0-rc.4)
+    devDependencies:
+      rescript:
+        specifier: 12.0.0-rc.4
+        version: 12.0.0-rc.4
+
+packages:
+
+  '@rescript/core@1.6.1':
+    resolution: {integrity: sha512-vyb5k90ck+65Fgui+5vCja/mUfzKaK3kOPT4Z6aAJdHLH1eljEi1zKhXroCiCtpNLSWp8k4ulh1bdB5WS0hvqA==}
+    peerDependencies:
+      rescript: '>=11.1.0'
+
+  '@rescript/darwin-arm64@12.0.0-rc.4':
+    resolution: {integrity: sha512-xQRamA9xILtFBHOU/Dzvwn8iSed0uniBdB6ideeUXGOnmQ/DcWALYt/aDVTFW+u3/3vG810mHDx+zQaZKOK7yA==}
+    engines: {node: '>=20.11.0'}
+    cpu: [arm64]
+    os: [darwin]
+
+  '@rescript/darwin-x64@12.0.0-rc.4':
+    resolution: {integrity: sha512-UUc0b/QjKWh+OmktaldHgm2ZxXkbD4G08Nodx3QyGGWRMTYkGI+vYA+DAPaZIEKFv19qJKo/zNZVBDpP8A3aPg==}
+    engines: {node: '>=20.11.0'}
+    cpu: [x64]
+    os: [darwin]
+
+  '@rescript/linux-arm64@12.0.0-rc.4':
+    resolution: {integrity: sha512-ArQCYqaAAkCYwgBSTDAzqjmBMwszsQHfw5m901zOFawDJ858f2g/O6ocqEcfaLkC2DEO5DWIesiJGJHyfb+IFw==}
+    engines: {node: '>=20.11.0'}
+    cpu: [arm64]
+    os: [linux]
+
+  '@rescript/linux-x64@12.0.0-rc.4':
+    resolution: {integrity: sha512-bSIM+BDW3t338gNddNd56E4PVqr+Dee8B97hkK9SrcqfHOOogy+WgEtWV4j1Sjt8ChXOFdhsI4Ndd7q/G6taiA==}
+    engines: {node: '>=20.11.0'}
+    cpu: [x64]
+    os: [linux]
+
+  '@rescript/runtime@12.0.0-rc.4':
+    resolution: {integrity: sha512-t7Dix1XAnrI4HPOQBdGPTJc949/uM60j3N0u/BEmavQupqKd3+h4DUaF1rk4pFBrvAmg7+0yTt0mHnK0zI74BA==}
+
+  '@rescript/win32-x64@12.0.0-rc.4':
+    resolution: {integrity: sha512-9BnO+iUv7mHcYoR89Aux9hE3NhgLoocqauGQ9LHd24l+K0TZrWOlqOibXJgzExusKsbUdGyZ7zMuaJkQS89WCg==}
+    engines: {node: '>=20.11.0'}
+    cpu: [x64]
+    os: [win32]
+
+  rescript@12.0.0-rc.4:
+    resolution: {integrity: sha512-LXWkh4wYgTQYkaofqlHye+OOv5e6GDX2A1PMqtSbKZEDQWbOiUQ7S2Hqx37PN0RVj15rtArK+t27NVfEw8k7sg==}
+    engines: {node: '>=20.11.0'}
+    hasBin: true
+
+snapshots:
+
+  '@rescript/core@1.6.1(rescript@12.0.0-rc.4)':
+    dependencies:
+      rescript: 12.0.0-rc.4
+
+  '@rescript/darwin-arm64@12.0.0-rc.4':
+    optional: true
+
+  '@rescript/darwin-x64@12.0.0-rc.4':
+    optional: true
+
+  '@rescript/linux-arm64@12.0.0-rc.4':
+    optional: true
+
+  '@rescript/linux-x64@12.0.0-rc.4':
+    optional: true
+
+  '@rescript/runtime@12.0.0-rc.4': {}
+
+  '@rescript/win32-x64@12.0.0-rc.4':
+    optional: true
+
+  rescript@12.0.0-rc.4:
+    dependencies:
+      '@rescript/runtime': 12.0.0-rc.4
+    optionalDependencies:
+      '@rescript/darwin-arm64': 12.0.0-rc.4
+      '@rescript/darwin-x64': 12.0.0-rc.4
+      '@rescript/linux-arm64': 12.0.0-rc.4
+      '@rescript/linux-x64': 12.0.0-rc.4
+      '@rescript/win32-x64': 12.0.0-rc.4

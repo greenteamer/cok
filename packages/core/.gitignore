@@ -1,0 +1,6 @@
+node_modules
+*.res.js
+*.res.mjs
+*.res.cjs
+.bsb.lock
+lib/bs
