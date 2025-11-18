@@ -8,6 +8,8 @@
     "dev": "pnpm -r res:dev",
     "clean": "pnpm -r res:clean",
     "res:build": "pnpm -r res:build",
+    "api:dev": "pnpm --filter @coreofkeen/api dev",
+    "api:build": "pnpm --filter @coreofkeen/api build",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": ["rescript", "monorepo"],

@@ -1,0 +1,9 @@
+type Mutation {
+  """Placeholder field - mutations will be added in future changes"""
+  _placeholder: String
+}
+
+type Query {
+  """Health check endpoint"""
+  health: String
+}
