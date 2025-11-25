@@ -10,6 +10,8 @@
     "res:build": "pnpm -r res:build",
     "api:dev": "pnpm --filter @cok/api dev",
     "api:build": "pnpm --filter @cok/api build",
+    "admin:dev": "pnpm --filter @coreofkeen/admin dev",
+    "admin:build": "pnpm --filter @coreofkeen/admin build",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [

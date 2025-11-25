@@ -1,19 +1,81 @@
+input CreateUserInput {
+  email: String!
+  password: String!
+  role: String!
+  username: String!
+}
+
 """
 A date-time string at UTC, such as 2007-12-03T10:15:30Z, compliant with the `date-time` format outlined in section 5.6 of the RFC 3339 profile of the ISO 8601 standard for representation of dates and times using the Gregorian calendar.
 """
 scalar DateTime
+
+type DeletePayload {
+  id: ID
+  success: Boolean
+}
 
 """
 The `JSON` scalar type represents JSON values as specified by [ECMA-404](http://www.ecma-international.org/publications/files/ECMA-ST/ECMA-404.pdf).
 """
 scalar JSON
 
+type LoginPayload {
+  """JWT authentication token"""
+  token: String
+
+  """Authenticated user"""
+  user: User
+}
+
 type Mutation {
   """Placeholder field - mutations will be added in future changes"""
   _placeholder: String
+
+  """Create a new user"""
+  createUser(input: CreateUserInput!): User
+
+  """Delete a user"""
+  deleteUser(id: ID!): DeletePayload
+
+  """Login as admin user"""
+  loginAdmin(password: String!, username: String!): LoginPayload
+
+  """Update an existing user"""
+  updateUser(id: ID!, input: UpdateUserInput!): User
 }
 
 type Query {
   """Health check endpoint"""
   health: String
+
+  """Get a single user by ID"""
+  user(id: ID!): User
+
+  """Get a list of users"""
+  users(limit: Int!, offset: Int!, sort: String): [User!]
+
+  """Get total count of users"""
+  usersCount: Int
+}
+
+input UpdateUserInput {
+  email: String
+  password: String
+  role: String
+  username: String
+}
+
+"""A user in the system"""
+type User {
+  createdAt: String
+  email: String
+  id: ID
+
+  """User role (ADMIN, USER)"""
+  role: String
+  updatedAt: String
+
+  """Username (maps to name in database)"""
+  username: String
 }

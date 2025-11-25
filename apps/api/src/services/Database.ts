@@ -151,7 +151,10 @@ export const DatabaseServiceLive = (config: DatabaseConfig = defaultDatabaseConf
             const stmt = db.prepare(sql);
             return params ? stmt.all(...params) as T[] : stmt.all() as T[];
           },
-          catch: (error) => new DatabaseError(`Query failed: ${sql}`, { cause: error }),
+          catch: (error) => {
+            const errorMessage = error instanceof Error ? error.message : String(error);
+            return new DatabaseError(`Query failed: ${errorMessage}`, { cause: error });
+          },
         });
 
       const execute = (
@@ -167,7 +170,10 @@ export const DatabaseServiceLive = (config: DatabaseConfig = defaultDatabaseConf
               lastInsertRowid: result.lastInsertRowid,
             };
           },
-          catch: (error) => new DatabaseError(`Execute failed: ${sql}`, { cause: error }),
+          catch: (error) => {
+            const errorMessage = error instanceof Error ? error.message : String(error);
+            return new DatabaseError(`Execute failed: ${errorMessage}`, { cause: error });
+          },
         });
 
       const exec = (sql: string): Effect.Effect<void, DatabaseError> =>

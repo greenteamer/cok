@@ -5,7 +5,20 @@
  * Context includes database service for data access.
  */
 
-import type { DatabaseService } from '../services/Database.js';
+import type { Effect } from 'effect';
+import type { DatabaseError } from '../services/Database.js';
+
+// Define the database service interface that matches what's provided in server.ts
+export interface DatabaseServiceInstance {
+  readonly query: <T = unknown>(
+    sql: string,
+    params?: unknown[]
+  ) => Effect.Effect<T[], DatabaseError>;
+  readonly execute: (
+    sql: string,
+    params?: unknown[]
+  ) => Effect.Effect<{ changes: number; lastInsertRowid: number | bigint }, DatabaseError>;
+}
 
 /**
  * GraphQL Context Interface
@@ -17,7 +30,7 @@ export interface GraphQLContext {
   /**
    * Database service for data access
    */
-  readonly database: DatabaseService;
+  readonly database: DatabaseServiceInstance;
 
   /**
    * Request metadata (can be extended with user auth, etc.)

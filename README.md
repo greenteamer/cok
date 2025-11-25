@@ -114,8 +114,9 @@ monorepo/
 │   ├── ui/                      # 📋 Shared React components (ReScript)
 │   └── graphql-client/          # 📋 Relay client config (ReScript)
 └── apps/                        # Applications
-    ├── api/                     # 📋 GraphQL server
-    ├── web/                     # 📋 SSR server (client + admin)
+    ├── api/                     # ✅ GraphQL server (TypeScript)
+    ├── admin/                   # ✅ Admin panel (React Admin)
+    ├── web/                     # 📋 SSR server (ReScript)
     └── mobile/                  # 📋 React Native app (future)
 
 Legend: ✅ Exists | 📋 Planned
@@ -158,11 +159,13 @@ pnpm clean
 ### Running Applications
 
 ```bash
-# (Coming in Phase 1)
 # Start GraphQL API
-cd apps/api && pnpm start
+pnpm api:dev         # or: cd apps/api && pnpm dev
 
-# Start SSR web server
+# Start Admin Panel
+pnpm admin:dev       # or: cd apps/admin && pnpm dev
+
+# Start SSR web server (Coming Soon)
 cd apps/web && pnpm start
 ```
 
