@@ -1,5 +1,5 @@
 {
-  "name": "@coreofkeen/core",
+  "name": "@cok/core",
   "version": "0.1.0",
   "description": "Core library for CoreOfKeen monorepo",
   "type": "module",
@@ -9,7 +9,11 @@
     "res:dev": "rescript -w",
     "res:clean": "rescript clean"
   },
-  "keywords": ["rescript", "core", "library"],
+  "keywords": [
+    "rescript",
+    "core",
+    "library"
+  ],
   "license": "ISC",
   "devDependencies": {
     "rescript": "12.0.0-rc.4"

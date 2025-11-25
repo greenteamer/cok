@@ -1,5 +1,5 @@
 {
-  "name": "coreofkeen-monorepo",
+  "name": "cok-monorepo",
   "version": "1.0.0",
   "description": "CoreOfKeen monorepo with ReScript v12",
   "private": true,
@@ -8,11 +8,14 @@
     "dev": "pnpm -r res:dev",
     "clean": "pnpm -r res:clean",
     "res:build": "pnpm -r res:build",
-    "api:dev": "pnpm --filter @coreofkeen/api dev",
-    "api:build": "pnpm --filter @coreofkeen/api build",
+    "api:dev": "pnpm --filter @cok/api dev",
+    "api:build": "pnpm --filter @cok/api build",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
-  "keywords": ["rescript", "monorepo"],
+  "keywords": [
+    "rescript",
+    "monorepo"
+  ],
   "author": "",
   "license": "ISC",
   "packageManager": "pnpm@10.22.0"
