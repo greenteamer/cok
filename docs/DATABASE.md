@@ -4,6 +4,29 @@
 
 **Last Updated:** 2025-11-17
 
+## TL;DR (AI Quick Reference)
+
+**What:** SQLite 3 via better-sqlite3 (zero-config, single file)
+**Location:** `apps/api/data/database.db` (gitignored)
+**Tables:** users, posts, resumes, sessions
+**Relationships:** User → Posts (1:N), User → Resume (1:1), User → Sessions (1:N)
+**Migrations:** Numbered SQL files in `apps/api/src/db/migrations/`
+**ID Strategy:** UUID-like hex strings via `lower(hex(randomblob(16)))`
+
+**Quick Links:**
+- Schema ERD: L58-103
+- Table definitions: L107-229
+- Relationships: L230-300
+- Indexes: L302-335
+- Migrations: L336-454
+- Query patterns: L456-580
+
+**Why SQLite:** Simple start, fast for read-heavy, easy PostgreSQL migration later (see ADR-004)
+
+**See Full Doc:** Details start at line 18
+
+---
+
 ## Table of Contents
 
 - [Overview](#overview)

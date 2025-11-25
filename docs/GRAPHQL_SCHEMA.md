@@ -4,6 +4,31 @@
 
 **Last Updated:** 2025-11-17
 
+## TL;DR (AI Quick Reference)
+
+**What:** Code-first GraphQL schema using Pothos (TypeScript)
+**Approach:** Code-first (not schema-first) - schema is generated from TypeScript
+**Location:** `apps/api/src/schema/` (builder.ts + types/)
+**SDL Export:** `apps/api/schema.graphql` (auto-generated for rescript-relay)
+**Relay Compliance:** Automatic Node interface + connection pagination via Pothos
+**Scalars:** DateTime (ISO 8601), JSON, Upload (future)
+
+**Quick Links:**
+- Schema structure: L48-110
+- Type definitions: L112-300
+- Query design: L300-450
+- Mutation design: L450-650
+- Pothos patterns: L400-600
+- Best practices: L800+
+
+**Key Pattern:** Types + resolvers co-located in `apps/api/src/schema/types/User.ts`, etc.
+
+**Why Code-First:** Full TypeScript type inference, auto Relay compliance, no manual sync (see ADR-005)
+
+**See Full Doc:** Details start at line 18
+
+---
+
 ## Table of Contents
 
 - [Overview](#overview)

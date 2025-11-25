@@ -4,6 +4,33 @@
 
 **Last Updated:** 2025-11-17
 
+## TL;DR (AI Quick Reference)
+
+**Prerequisites:** Node.js 18+, pnpm 10.22.0, VSCode + rescript-vscode
+**Setup:** `pnpm install` → `pnpm build` (builds all ReScript packages)
+**Dev Commands:**
+- `pnpm dev` - Watch mode for all packages
+- `pnpm res:build` - Build all ReScript packages
+- `npm run res:build` - Check compiler issues (per CLAUDE.md)
+**Package Manager:** pnpm 10.22.0 (NOT npm/yarn)
+**Build System:** ReScript v12 (incremental, in-source compilation)
+
+**Quick Links:**
+- Prerequisites: L21-51
+- Initial setup: L53-97
+- Dev workflow: L99-200
+- Common tasks: L600-750
+- Troubleshooting: L800+
+
+**Common Tasks:**
+- Add package: `pnpm add <pkg> --filter @coreofkeen/core`
+- Build specific package: `cd packages/core && pnpm res:build`
+- Clean build: `pnpm clean`
+
+**See Full Doc:** Details start at line 20
+
+---
+
 ## Table of Contents
 
 - [Prerequisites](#prerequisites)

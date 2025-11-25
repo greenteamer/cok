@@ -5,6 +5,26 @@
 **Status:** Living Document
 **Last Updated:** 2025-11-17
 
+## TL;DR (AI Quick Reference)
+
+**What:** GraphQL-first monorepo for web/mobile portfolio + blog
+**Stack:** ReScript 12 (clients) + TypeScript (API) + SQLite
+**Architecture:** Pothos (code-first GraphQL) → rescript-relay (type-safe client)
+**Key Pattern:** Fragment co-location, package-based modularity, progressive extraction
+**Packages:** core, graphql-schema, auth, ui, graphql-client (shared utilities)
+**Apps:** api (GraphQL Yoga), web (SSR + React Admin), mobile (future)
+
+**Quick Links:**
+- High-level diagram: L38-110
+- Tech stack table: L130-145
+- Package structure: L147-295
+- Data flow: L425-513
+- Design patterns: L715-810
+
+**See Full Doc:** Details start at line 20
+
+---
+
 ## Table of Contents
 
 - [Overview](#overview)
