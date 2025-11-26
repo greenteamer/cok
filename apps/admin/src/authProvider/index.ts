@@ -1,15 +1,22 @@
 import { AuthProvider } from 'react-admin'
 import { graphqlClient, setAuthToken } from '../graphql/client'
-import { LOGIN_ADMIN } from '../graphql/mutations/users'
+import { LoginAdminDocument, LoginAdminMutation } from '../generated/graphql'
 
 export const authProvider: AuthProvider = {
   // Called when the user attempts to log in
   login: async ({ username, password }) => {
     try {
-      const data = await graphqlClient.request(LOGIN_ADMIN, {
-        username,
-        password,
-      })
+      const data = await graphqlClient.request<LoginAdminMutation>(
+        LoginAdminDocument,
+        {
+          username,
+          password,
+        }
+      )
+
+      if (!data.loginAdmin?.token || !data.loginAdmin?.user) {
+        throw new Error('No token or user returned from login')
+      }
 
       const { token, user } = data.loginAdmin
 

@@ -1,0 +1,34 @@
+# GraphQL Code Generator Configuration
+# Generates TypeScript types from GraphQL schema and operations
+#
+# Schema source: GraphQL API at http://localhost:4000/graphql
+# Output: src/generated/graphql.ts
+#
+# Usage:
+#   pnpm codegen        - Generate types once
+#   pnpm codegen:watch  - Watch mode (auto-regenerate on changes)
+
+schema: http://localhost:4000/graphql
+documents: 'src/graphql/**/*.ts'
+generates:
+  src/generated/graphql.ts:
+    plugins:
+      - typescript
+      - typescript-operations
+      - typed-document-node
+    config:
+      # Ensure strict type safety
+      strictScalars: true
+      # Use TypeScript's built-in types
+      scalars:
+        ID: string
+        String: string
+        Boolean: boolean
+        Int: number
+        Float: number
+        DateTime: string
+        JSON: any
+      # Avoid "Maybe" wrappers - use T | null directly
+      maybeValue: T | null
+      # Make all fields optional by default to match GraphQL nullability
+      avoidOptionals: false

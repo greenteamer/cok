@@ -1,5 +1,7 @@
 import { gql } from 'graphql-request'
+import { GetUsersDocument, GetUsersCountDocument, GetUserDocument } from '../../generated/graphql'
 
+// Legacy gql exports for backward compatibility
 export const GET_USERS = gql`
   query GetUsers($limit: Int!, $offset: Int!, $sort: String) {
     users(limit: $limit, offset: $offset, sort: $sort) {
@@ -31,3 +33,6 @@ export const GET_USER = gql`
     }
   }
 `
+
+// Typed document node exports (use these for type safety)
+export { GetUsersDocument, GetUsersCountDocument, GetUserDocument }

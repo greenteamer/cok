@@ -1,5 +1,12 @@
 import { gql } from 'graphql-request'
+import {
+  CreateUserDocument,
+  UpdateUserDocument,
+  DeleteUserDocument,
+  LoginAdminDocument
+} from '../../generated/graphql'
 
+// Legacy gql exports for backward compatibility
 export const CREATE_USER = gql`
   mutation CreateUser($input: CreateUserInput!) {
     createUser(input: $input) {
@@ -48,3 +55,6 @@ export const LOGIN_ADMIN = gql`
     }
   }
 `
+
+// Typed document node exports (use these for type safety)
+export { CreateUserDocument, UpdateUserDocument, DeleteUserDocument, LoginAdminDocument }
