@@ -1,3 +1,18 @@
+input CreatePostInput {
+  authorId: ID!
+  content: String!
+  excerpt: String
+  metaDescription: String
+  metaKeywords: String
+  metaTitle: String
+  ogImageUrl: String
+  publishedAt: String
+  slug: String!
+  status: PostStatus
+  tags: [String!]
+  title: String!
+}
+
 input CreateUserInput {
   email: String!
   password: String!
@@ -32,8 +47,14 @@ type Mutation {
   """Placeholder field - mutations will be added in future changes"""
   _placeholder: String
 
+  """Create a new post"""
+  createPost(input: CreatePostInput!): Post
+
   """Create a new user"""
   createUser(input: CreateUserInput!): User
+
+  """Delete a post"""
+  deletePost(id: ID!): DeletePayload
 
   """Delete a user"""
   deleteUser(id: ID!): DeletePayload
@@ -41,13 +62,80 @@ type Mutation {
   """Login as admin user"""
   loginAdmin(password: String!, username: String!): LoginPayload
 
+  """Update an existing post"""
+  updatePost(id: ID!, input: UpdatePostInput!): Post
+
   """Update an existing user"""
   updateUser(id: ID!, input: UpdateUserInput!): User
+}
+
+"""A blog post or article"""
+type Post {
+  """The author of this post"""
+  author: User
+
+  """The main content of the post"""
+  content: String
+  createdAt: String
+
+  """Short excerpt or summary"""
+  excerpt: String
+  id: ID
+
+  """SEO meta description"""
+  metaDescription: String
+
+  """SEO meta keywords"""
+  metaKeywords: String
+
+  """SEO meta title"""
+  metaTitle: String
+
+  """Open Graph image URL"""
+  ogImageUrl: String
+
+  """Date and time when the post was published"""
+  publishedAt: String
+
+  """URL-friendly slug for the post"""
+  slug: String
+
+  """Publication status"""
+  status: PostStatus
+
+  """Tags for categorizing the post"""
+  tags: [String!]
+  title: String
+  updatedAt: String
+}
+
+input PostFilters {
+  authorId: ID
+  status: PostStatus
+  tag: String
+}
+
+"""Publication status of a post"""
+enum PostStatus {
+  DRAFT
+  PUBLISHED
 }
 
 type Query {
   """Health check endpoint"""
   health: String
+
+  """Get a single post by ID"""
+  post(id: ID!): Post
+
+  """Get a single post by slug"""
+  postBySlug(slug: String!): Post
+
+  """Get a paginated list of posts"""
+  posts(filters: PostFilters, limit: Int!, offset: Int!, sort: String): [Post!]
+
+  """Get total count of posts"""
+  postsCount(filters: PostFilters): Int
 
   """Get a single user by ID"""
   user(id: ID!): User
@@ -57,6 +145,20 @@ type Query {
 
   """Get total count of users"""
   usersCount: Int
+}
+
+input UpdatePostInput {
+  content: String
+  excerpt: String
+  metaDescription: String
+  metaKeywords: String
+  metaTitle: String
+  ogImageUrl: String
+  publishedAt: String
+  slug: String
+  status: PostStatus
+  tags: [String!]
+  title: String
 }
 
 input UpdateUserInput {

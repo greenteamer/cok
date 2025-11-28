@@ -6,6 +6,7 @@ import { dirname, join } from 'path';
 
 // Import types to register them with the schema
 import './types/User.js';
+import './types/Post.js';
 
 // Define Query root type with a health check field
 builder.queryType({
