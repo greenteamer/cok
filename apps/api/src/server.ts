@@ -46,8 +46,13 @@ export const ApiServerServiceLive: Layer.Layer<
     const yoga = createYoga<GraphQLContext>({
       schema,
       context: async ({ request }) => {
+        const authHeader = request.headers.get("authorization");
+        const { authenticateUser } = await import("./middleware/auth.js");
+        const user = await authenticateUser(authHeader);
+
         return {
           database,
+          user,
           request: {
             ip: request.headers.get("x-forwarded-for") || undefined,
             userAgent: request.headers.get("user-agent") || undefined,

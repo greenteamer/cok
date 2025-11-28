@@ -6,7 +6,7 @@
   "main": "./src/Index.res.js",
   "scripts": {
     "res:build": "rescript",
-    "res:dev": "rescript -w",
+    "res:dev": "rescript watch",
     "res:clean": "rescript clean"
   },
   "keywords": [
@@ -15,10 +15,7 @@
     "library"
   ],
   "license": "ISC",
-  "devDependencies": {
-    "rescript": "12.0.0-rc.4"
-  },
   "dependencies": {
-    "@rescript/core": "^1.6.1"
+    "rescript": "12.0.0"
   }
 }

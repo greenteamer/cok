@@ -7,6 +7,7 @@
 
 import type { Effect } from 'effect';
 import type { DatabaseError } from '../services/Database.js';
+import type * as Auth from '@cok/auth';
 
 // Define the database service interface that matches what's provided in server.ts
 export interface DatabaseServiceInstance {
@@ -33,7 +34,12 @@ export interface GraphQLContext {
   readonly database: DatabaseServiceInstance;
 
   /**
-   * Request metadata (can be extended with user auth, etc.)
+   * Authenticated user (null if not authenticated)
+   */
+  readonly user: Auth.user | null;
+
+  /**
+   * Request metadata
    */
   readonly request?: {
     readonly ip?: string;

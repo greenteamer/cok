@@ -14,8 +14,6 @@
     }
   ],
   "suffix": ".res.js",
-  "dependencies": ["@rescript/core"],
-  "compiler-flags": ["-open RescriptCore"],
   "warnings": {
     "number": "+A-42-48-9"
   }

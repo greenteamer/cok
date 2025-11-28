@@ -145,18 +145,21 @@ When working in individual packages (e.g., `packages/core`):
 
 ## Architecture
 
-This is a pnpm-based monorepo using ReScript v12.0.0-rc.4 for type-safe functional programming.
+This is a pnpm-based monorepo using ReScript v12.0.0 for type-safe functional programming.
 
 ### Directory Structure
 
 ```
 monorepo/
 ├── packages/
-│   └── core/          # @coreofkeen/core - Core library package
+│   ├── core/          # @cok/core - Core library package
+│   └── auth/          # @cok/auth - Authentication package
 │       ├── src/       # ReScript source files (.res)
 │       ├── rescript.json  # ReScript build configuration
 │       └── package.json
-├── apps/              # Future application projects
+├── apps/              # Application projects
+│   ├── api/           # GraphQL API server
+│   └── admin/         # Admin dashboard
 ├── pnpm-workspace.yaml
 └── package.json
 ```
@@ -166,8 +169,8 @@ monorepo/
 Each ReScript package contains a `rescript.json` configuration with:
 - **Module system**: ESM (`esmodule`) with in-source compilation
 - **Output**: `.res.js` files generated alongside source files
-- **Dependencies**: Uses `@rescript/core` (v1.6.1) standard library
-- **Auto-open**: `RescriptCore` is opened by default in all modules
+- **Standard library**: Built-in Stdlib (no external dependency needed)
+- **Runtime**: Uses `@rescript/runtime` (automatically included with rescript@12.0.0)
 
 ### Build System
 
@@ -176,15 +179,19 @@ ReScript v12 includes a new intelligent build system that:
 - Supports monorepo setups with proper cross-package dependency detection
 - Generates ESM modules (`.res.js` files) in-source for direct Node.js consumption
 - Uses file watchers in development mode (`-w` flag) for automatic recompilation
+- Includes built-in standard library (no `@rescript/core` dependency needed)
 
 ### Adding New ReScript Packages
 
 When creating a new ReScript package:
 1. Create directory structure in `packages/`
-2. Add `package.json` with ReScript v12.0.0-rc.4 as devDependency
+2. Add `package.json` with `rescript@12.0.0` as a **dependency** (not devDependency)
+   - This ensures `@rescript/runtime` is available at runtime for compiled `.res.js` files
 3. Create `rescript.json` with appropriate configuration
 4. Ensure workspace is aware of the new package via `pnpm-workspace.yaml`
 5. Run `pnpm install` at the root to link dependencies
+
+**Important:** ReScript v12.0.0 includes the standard library built-in. Do not add `@rescript/core` as a dependency - use the built-in `Stdlib` modules instead (e.g., `Option`, `Dict`, `Array`).
 
 ## Documentation Navigation Strategy
 

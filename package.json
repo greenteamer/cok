@@ -1,17 +1,18 @@
 {
   "name": "cok-monorepo",
   "version": "1.0.0",
-  "description": "CoreOfKeen monorepo with ReScript v12",
+  "description": "CoreOfKeen monorepo",
   "private": true,
   "scripts": {
-    "build": "pnpm -r res:build",
-    "dev": "pnpm -r res:dev",
-    "clean": "pnpm -r res:clean",
+    "res:dev": "pnpm -r res:dev",
+    "res:clean": "pnpm -r res:clean",
     "res:build": "pnpm -r res:build",
     "api:dev": "pnpm --filter @cok/api dev",
     "api:build": "pnpm --filter @cok/api build",
-    "admin:dev": "pnpm --filter @coreofkeen/admin dev",
-    "admin:build": "pnpm --filter @coreofkeen/admin build",
+    "api:typecheck": "pnpm --filter @cok/api type-check",
+    "admin:dev": "pnpm --filter @cok/admin dev",
+    "admin:watch": "pnpm --filter @cok/admin codegen:watch",
+    "admin:build": "pnpm --filter @cok/admin build",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [
@@ -20,5 +21,8 @@
   ],
   "author": "",
   "license": "ISC",
-  "packageManager": "pnpm@10.22.0"
+  "packageManager": "pnpm@10.22.0",
+  "dependencies": {
+    "@rescript/runtime": "12.0.0"
+  }
 }

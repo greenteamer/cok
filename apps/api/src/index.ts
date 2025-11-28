@@ -5,6 +5,7 @@
  * dependency injection and resource management.
  */
 
+import { config as dotenvConfig } from "dotenv";
 import { Effect, Layer } from "effect";
 import { DatabaseServiceLive } from "./services/Database.js";
 import {
@@ -12,6 +13,10 @@ import {
   MigrationService,
 } from "./services/Migration.js";
 import { ApiServerServiceLive, ApiServerService } from "./server.js";
+import * as AuthConfig from "@cok/auth/src/Auth_Config.gen.js";
+
+// Load environment variables
+dotenvConfig();
 
 // Configuration
 const PORT = Number(process.env.PORT) || 4000;
@@ -43,8 +48,19 @@ const program = Effect.gen(function* () {
   const migrationService = yield* MigrationService;
   const serverService = yield* ApiServerService;
 
-  // Run migrations
+  // Validate JWT configuration before starting
   console.log("🔄 Initializing application...\n");
+  console.log("🔐 loadTokenConfig: ", AuthConfig.loadTokenConfig);
+  const configResult = AuthConfig.loadTokenConfig();
+  console.log("configResult: ", configResult);
+  if (configResult.TAG === "Error") {
+    console.error("❌ Configuration Error:", configResult._0);
+    console.error("Please set JWT_SECRET environment variable");
+    throw new Error("JWT_SECRET not configured");
+  }
+  console.log("✅ JWT configuration loaded");
+
+  // Run migrations
   yield* migrationService.runMigrations;
 
   // Start server
