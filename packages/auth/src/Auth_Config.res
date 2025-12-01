@@ -22,7 +22,6 @@ let loadTokenConfig = (): authResult<tokenConfig> => {
   switch env->Dict.get("JWT_SECRET") {
   | None => Error(ConfigurationError("JWT_SECRET environment variable is not set"))
   | Some(secret) => {
-      Console.log2("env: ", env)
       let expiresIn = env->Dict.get("JWT_EXPIRES_IN")->Option.getOr("24h")
 
       Ok({

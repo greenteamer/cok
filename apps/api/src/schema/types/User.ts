@@ -2,6 +2,7 @@ import { builder } from "../builder.js";
 import { Effect } from "effect";
 import bcrypt from "bcrypt";
 import * as Auth from "@cok/auth";
+import { formatAuthError } from "../../utils/authErrors.js";
 
 // User database row interface
 interface UserRow {
@@ -246,6 +247,18 @@ builder.mutationFields((t) => ({
       input: t.arg({ type: CreateUserInput, required: true }),
     },
     resolve: async (_parent, args, ctx) => {
+      // Authorization: Admin only
+      const authResult = Auth.Permissions.authorize(
+        ctx.user || undefined,
+        ["user", "create"],
+        undefined,
+        undefined,
+      );
+
+      if (authResult.TAG === "Error") {
+        throw new Error(formatAuthError(authResult._0));
+      }
+
       // Hash password using shared auth package
       const hashResult = await Auth.Password.hash(
         args.input.password,
@@ -295,6 +308,18 @@ builder.mutationFields((t) => ({
       input: t.arg({ type: UpdateUserInput, required: true }),
     },
     resolve: async (_parent, args, ctx) => {
+      // Authorization: Admin only
+      const authResult = Auth.Permissions.authorize(
+        ctx.user || undefined,
+        ["user", "update"],
+        undefined,
+        undefined,
+      );
+
+      if (authResult.TAG === "Error") {
+        throw new Error(formatAuthError(authResult._0));
+      }
+
       const updates: string[] = [];
       const params: unknown[] = [];
 
@@ -353,6 +378,18 @@ builder.mutationFields((t) => ({
       id: t.arg.id({ required: true }),
     },
     resolve: async (_parent, args, ctx) => {
+      // Authorization: Admin only
+      const authResult = Auth.Permissions.authorize(
+        ctx.user || undefined,
+        ["user", "delete"],
+        undefined,
+        undefined,
+      );
+
+      if (authResult.TAG === "Error") {
+        throw new Error(formatAuthError(authResult._0));
+      }
+
       const result = await Effect.runPromise(
         ctx.database.execute("DELETE FROM users WHERE id = ?", [args.id]),
       );

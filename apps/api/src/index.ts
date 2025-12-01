@@ -50,14 +50,15 @@ const program = Effect.gen(function* () {
 
   // Validate JWT configuration before starting
   console.log("🔄 Initializing application...\n");
-  console.log("🔐 loadTokenConfig: ", AuthConfig.loadTokenConfig);
   const configResult = AuthConfig.loadTokenConfig();
   console.log("configResult: ", configResult);
+
   if (configResult.TAG === "Error") {
     console.error("❌ Configuration Error:", configResult._0);
     console.error("Please set JWT_SECRET environment variable");
     throw new Error("JWT_SECRET not configured");
   }
+
   console.log("✅ JWT configuration loaded");
 
   // Run migrations

@@ -22,6 +22,7 @@ export type {
   tokenConfig,
   authError,
   authResult,
+  resourceContext,
 } from "./src/Auth_Types.gen";
 
 /**

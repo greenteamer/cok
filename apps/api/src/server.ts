@@ -47,8 +47,10 @@ export const ApiServerServiceLive: Layer.Layer<
       schema,
       context: async ({ request }) => {
         const authHeader = request.headers.get("authorization");
+        console.log("authHeader: ", authHeader);
         const { authenticateUser } = await import("./middleware/auth.js");
         const user = await authenticateUser(authHeader);
+        console.log("Authenticated user: ", user);
 
         return {
           database,

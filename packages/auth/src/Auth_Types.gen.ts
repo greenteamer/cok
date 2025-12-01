@@ -43,6 +43,12 @@ export type authResult<a> =
     { TAG: "Ok"; _0: a }
   | { TAG: "Error"; _0: authError };
 
+/** * Resource types in the system */
+export type resourceType = "post" | "user";
+
+/** * Resource context for ABAC (ownership checks) */
+export type resourceContext = { readonly resourceType: resourceType; readonly ownerId: string };
+
 /** * Convert role string to role type */
 export const roleFromString: (str:string) => (undefined | role) = Auth_TypesJS.roleFromString as any;
 

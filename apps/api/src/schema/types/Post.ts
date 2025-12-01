@@ -1,5 +1,7 @@
 import { builder } from "../builder.js";
 import { Effect } from "effect";
+import * as Auth from "@cok/auth";
+import { formatAuthError } from "../../utils/authErrors.js";
 
 // Post database row interface
 interface PostRow {
@@ -348,6 +350,18 @@ builder.mutationFields((t) => ({
       input: t.arg({ type: CreatePostInput, required: true }),
     },
     resolve: async (_parent, args, ctx) => {
+      // Authorization: Authenticated users only
+      const authResult = Auth.Permissions.authorize(
+        ctx.user || undefined,
+        ["post", "create"],
+        undefined,
+        undefined,
+      );
+
+      if (authResult.TAG === "Error") {
+        throw new Error(formatAuthError(authResult._0));
+      }
+
       // Validate slug format
       validateSlug(args.input.slug);
 
@@ -423,6 +437,32 @@ builder.mutationFields((t) => ({
       input: t.arg({ type: UpdatePostInput, required: true }),
     },
     resolve: async (_parent, args, ctx) => {
+      // Authorization: Fetch post for ownership check
+      const posts = await Effect.runPromise(
+        ctx.database.query<PostRow>(
+          "SELECT author_id FROM posts WHERE id = ?",
+          [args.id],
+        ),
+      );
+
+      if (posts.length === 0) {
+        throw new Error("Post not found");
+      }
+
+      const authResult = Auth.Permissions.authorize(
+        ctx.user || undefined,
+        ["post", "update"],
+        {
+          resourceType: "post",
+          ownerId: posts[0].author_id,
+        },
+        undefined,
+      );
+
+      if (authResult.TAG === "Error") {
+        throw new Error(formatAuthError(authResult._0));
+      }
+
       const updates: string[] = [];
       const params: unknown[] = [];
 
@@ -522,6 +562,32 @@ builder.mutationFields((t) => ({
       id: t.arg.id({ required: true }),
     },
     resolve: async (_parent, args, ctx) => {
+      // Authorization: Fetch post for ownership check
+      const posts = await Effect.runPromise(
+        ctx.database.query<PostRow>(
+          "SELECT author_id FROM posts WHERE id = ?",
+          [args.id],
+        ),
+      );
+
+      if (posts.length === 0) {
+        throw new Error("Post not found");
+      }
+
+      const authResult = Auth.Permissions.authorize(
+        ctx.user || undefined,
+        ["post", "delete"],
+        {
+          resourceType: "post",
+          ownerId: posts[0].author_id,
+        },
+        undefined,
+      );
+
+      if (authResult.TAG === "Error") {
+        throw new Error(formatAuthError(authResult._0));
+      }
+
       const result = await Effect.runPromise(
         ctx.database.execute("DELETE FROM posts WHERE id = ?", [args.id])
       );

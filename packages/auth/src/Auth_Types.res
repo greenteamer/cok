@@ -83,3 +83,31 @@ let roleToString = (role: role): string => {
   | Admin => "ADMIN"
   }
 }
+
+/**
+ * Permission system types
+ */
+
+/**
+ * Actions that can be performed on resources
+ */
+type action = [#create | #update | #delete]
+
+/**
+ * Resource types in the system
+ */
+type resourceType = [#post | #user]
+
+/**
+ * Permission tuple (resource, action)
+ */
+type permission = (resourceType, action)
+
+/**
+ * Resource context for ABAC (ownership checks)
+ */
+@genType
+type resourceContext = {
+  resourceType: resourceType,
+  ownerId: string,
+}
