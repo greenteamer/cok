@@ -17,6 +17,24 @@ import {
   DeleteUserMutation,
   UpdateUserInput,
 } from "../generated/graphql";
+import {
+  GetPostsDocument,
+  GetPostsCountDocument,
+  GetPostDocument,
+  GetPostsQuery,
+  GetPostsCountQuery,
+  GetPostQuery,
+} from "../generated/graphql";
+import {
+  CreatePostDocument,
+  UpdatePostDocument,
+  DeletePostDocument,
+  CreatePostMutation,
+  UpdatePostMutation,
+  DeletePostMutation,
+  UpdatePostInput,
+  CreatePostInput,
+} from "../generated/graphql";
 
 export const dataProvider: DataProvider = {
   // Get a list of records based on sort, filter, and pagination params
@@ -49,6 +67,36 @@ export const dataProvider: DataProvider = {
       }
     }
 
+    if (resource === "posts") {
+      try {
+        // Build filters object
+        const filters: any = {};
+        if (params.filter?.status) {
+          filters.status = params.filter.status;
+        }
+
+        const [postsData, countData] = await Promise.all([
+          graphqlClient.request<GetPostsQuery>(GetPostsDocument, {
+            limit,
+            offset,
+            sort,
+            filters: Object.keys(filters).length > 0 ? filters : undefined,
+          }),
+          graphqlClient.request<GetPostsCountQuery>(GetPostsCountDocument, {
+            filters: Object.keys(filters).length > 0 ? filters : undefined,
+          }),
+        ]);
+
+        return {
+          data: (postsData.posts ?? []) as any,
+          total: countData.postsCount ?? 0,
+        };
+      } catch (error) {
+        console.error("Error fetching posts:", error);
+        throw new Error("Failed to fetch posts");
+      }
+    }
+
     throw new Error(`Unknown resource: ${resource}`);
   },
 
@@ -74,6 +122,26 @@ export const dataProvider: DataProvider = {
       }
     }
 
+    if (resource === "posts") {
+      try {
+        const data = await graphqlClient.request<GetPostQuery>(
+          GetPostDocument,
+          { id: params.id }
+        );
+
+        if (!data.post) {
+          throw new Error(`Post with id ${params.id} not found`);
+        }
+
+        return {
+          data: data.post as any,
+        };
+      } catch (error) {
+        console.error("Error fetching post:", error);
+        throw new Error("Failed to fetch post");
+      }
+    }
+
     throw new Error(`Unknown resource: ${resource}`);
   },
 
@@ -94,6 +162,24 @@ export const dataProvider: DataProvider = {
       } catch (error) {
         console.error("Error fetching users:", error);
         throw new Error("Failed to fetch users");
+      }
+    }
+
+    if (resource === "posts") {
+      try {
+        // Fetch each post individually (could be optimized with a batch query)
+        const promises = params.ids.map((id) =>
+          graphqlClient.request<GetPostQuery>(GetPostDocument, {
+            id: String(id),
+          })
+        );
+        const results = await Promise.all(promises);
+        return {
+          data: results.map((result) => result.post).filter(Boolean) as any,
+        };
+      } catch (error) {
+        console.error("Error fetching posts:", error);
+        throw new Error("Failed to fetch posts");
       }
     }
 
@@ -133,6 +219,43 @@ export const dataProvider: DataProvider = {
         console.error("Error creating user:", error);
         const message =
           error instanceof Error ? error.message : "Failed to create user";
+        throw new Error(message);
+      }
+    }
+
+    if (resource === "posts") {
+      try {
+        const input: CreatePostInput = {
+          authorId: params.data.authorId,
+          title: params.data.title,
+          slug: params.data.slug,
+          content: params.data.content,
+          excerpt: params.data.excerpt || undefined,
+          status: params.data.status || undefined,
+          publishedAt: params.data.publishedAt || undefined,
+          tags: params.data.tags || undefined,
+          metaTitle: params.data.metaTitle || undefined,
+          metaDescription: params.data.metaDescription || undefined,
+          metaKeywords: params.data.metaKeywords || undefined,
+          ogImageUrl: params.data.ogImageUrl || undefined,
+        };
+
+        const data = await graphqlClient.request<CreatePostMutation>(
+          CreatePostDocument,
+          { input }
+        );
+
+        if (!data || !data.createPost) {
+          throw new Error("No data returned from createPost mutation");
+        }
+
+        return {
+          data: data.createPost as any,
+        };
+      } catch (error) {
+        console.error("Error creating post:", error);
+        const message =
+          error instanceof Error ? error.message : "Failed to create post";
         throw new Error(message);
       }
     }
@@ -179,6 +302,55 @@ export const dataProvider: DataProvider = {
       }
     }
 
+    if (resource === "posts") {
+      try {
+        // Only include editable fields, filter out read-only fields
+        const input: Partial<UpdatePostInput> = {};
+        const editableFields = [
+          "title",
+          "slug",
+          "content",
+          "excerpt",
+          "status",
+          "publishedAt",
+          "tags",
+          "metaTitle",
+          "metaDescription",
+          "metaKeywords",
+          "ogImageUrl",
+        ] as const;
+
+        for (const field of editableFields) {
+          const value = params.data[field];
+          // Only include non-empty values (but allow empty strings for optional text fields)
+          if (value !== undefined && value !== null) {
+            input[field] = value;
+          }
+        }
+
+        const data = await graphqlClient.request<UpdatePostMutation>(
+          UpdatePostDocument,
+          {
+            id: String(params.id),
+            input: input as UpdatePostInput,
+          }
+        );
+
+        if (!data || !data.updatePost) {
+          throw new Error("No data returned from updatePost mutation");
+        }
+
+        return {
+          data: data.updatePost as any,
+        };
+      } catch (error) {
+        console.error("Error updating post:", error);
+        const message =
+          error instanceof Error ? error.message : "Failed to update post";
+        throw new Error(message);
+      }
+    }
+
     throw new Error(`Unknown resource: ${resource}`);
   },
 
@@ -199,6 +371,24 @@ export const dataProvider: DataProvider = {
       } catch (error) {
         console.error("Error updating users:", error);
         throw new Error("Failed to update users");
+      }
+    }
+
+    if (resource === "posts") {
+      try {
+        const promises = params.ids.map((id) =>
+          graphqlClient.request<UpdatePostMutation>(UpdatePostDocument, {
+            id: String(id),
+            input: params.data as UpdatePostInput,
+          })
+        );
+        await Promise.all(promises);
+        return {
+          data: params.ids,
+        };
+      } catch (error) {
+        console.error("Error updating posts:", error);
+        throw new Error("Failed to update posts");
       }
     }
 
@@ -229,6 +419,28 @@ export const dataProvider: DataProvider = {
       }
     }
 
+    if (resource === "posts") {
+      try {
+        const data = await graphqlClient.request<DeletePostMutation>(
+          DeletePostDocument,
+          {
+            id: String(params.id),
+          }
+        );
+
+        if (!data.deletePost?.id) {
+          throw new Error("No id returned from deletePost mutation");
+        }
+
+        return {
+          data: { id: data.deletePost.id } as any,
+        };
+      } catch (error) {
+        console.error("Error deleting post:", error);
+        throw new Error("Failed to delete post");
+      }
+    }
+
     throw new Error(`Unknown resource: ${resource}`);
   },
 
@@ -248,6 +460,23 @@ export const dataProvider: DataProvider = {
       } catch (error) {
         console.error("Error deleting users:", error);
         throw new Error("Failed to delete users");
+      }
+    }
+
+    if (resource === "posts") {
+      try {
+        const promises = params.ids.map((id) =>
+          graphqlClient.request<DeletePostMutation>(DeletePostDocument, {
+            id: String(id),
+          })
+        );
+        await Promise.all(promises);
+        return {
+          data: params.ids,
+        };
+      } catch (error) {
+        console.error("Error deleting posts:", error);
+        throw new Error("Failed to delete posts");
       }
     }
 

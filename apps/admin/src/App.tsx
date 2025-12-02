@@ -3,6 +3,7 @@ import { dataProvider } from './dataProvider'
 import { authProvider } from './authProvider'
 import { Login } from './pages/Login'
 import { UserList, UserShow, UserEdit, UserCreate } from './resources/users'
+import { PostList, PostShow, PostEdit, PostCreate } from './resources/posts'
 
 const App = () => {
   return (
@@ -18,6 +19,13 @@ const App = () => {
         show={UserShow}
         edit={UserEdit}
         create={UserCreate}
+      />
+      <Resource
+        name="posts"
+        list={PostList}
+        show={PostShow}
+        edit={PostEdit}
+        create={PostCreate}
       />
     </Admin>
   )
